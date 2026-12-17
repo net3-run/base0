@@ -1,0 +1,5 @@
+query:
+  max_limit: 1000
+  unbounded: error
+modules:
+  - mod/*

@@ -1,0 +1,411 @@
+{"version": "9.2.2", "sha256": {"/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua": "21e59e6fa0272aba2bc62314191ba7c764faf186834bb9262d6c1ca1f63ebdb1", "site_db/src/kv_gen.lua": "d79794a7e26d3b53f25429b7e5494f43121892c0e5e9d3c90c763514d42a43be"}}
+{"case": "insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 19.75, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 256, "hget": 64, "hset": 64, "zrange": 64}, "inner": 10.0}
+{"n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 13608}
+{"case": "pk", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.194, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.158, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 2.199, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 45.753, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 18.026, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 3.857, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 339.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 14.958, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 124.11, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 43.984, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 77.11, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 65.09, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 43.68, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 981.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 37.25, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 192, "hget": 64, "hset": 64, "zrange": 64}, "inner": 9.0}
+{"n": 64, "file": "site_db/src/kv_gen.lua", "signed_bytes": 11512}
+{"case": "pk", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.504, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.412, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 5.074, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 57.691, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 30.819, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 6.798, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 475.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 23.217, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 88.365, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 18.562, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 67.48, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 75.285, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 42.085, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 739.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 21.542, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 16384, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 10.0}
+{"n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 1578536}
+{"case": "pk", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 2.857, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 3.061, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 4.443, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 4404.5, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 20.285, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 4.962, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 19563.0, "commands": {"zadd": 12, "hset": 12, "zrange": 1, "zrem": 12}, "inner": 37.0}
+{"case": "history", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 817.812, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 101.175, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 20.826, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 166.053, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 117.84, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 106.295, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 32, "us": 866.188, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 19.47, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 12288, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 9.0}
+{"n": 4096, "file": "site_db/src/kv_gen.lua", "signed_bytes": 1281976}
+{"case": "pk", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.762, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.213, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.43, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 2713.5, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 14.169, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 6.035, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 7600.0, "commands": {"zadd": 7, "hset": 7, "zrange": 1, "zrem": 8}, "inner": 23.0}
+{"case": "history", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 734.188, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 127.082, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 28.021, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 109.385, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 172.765, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 98.847, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 32, "us": 796.156, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 16.984, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 192, "hget": 64, "hset": 64, "zrange": 64}, "inner": 9.0}
+{"n": 64, "file": "site_db/src/kv_gen.lua", "signed_bytes": 11512}
+{"case": "pk", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.697, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.801, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 4.655, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 93.896, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 23.36, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 5.502, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 227.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 13.764, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 70.507, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 43.734, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 58.995, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 60.383, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 57.913, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 372.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 18.172, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 256, "hget": 64, "hset": 64, "zrange": 64}, "inner": 10.0}
+{"n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 13608}
+{"case": "pk", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.582, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 2.2, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 3.079, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 52.108, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 31.762, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 7.776, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 641.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 18.958, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 99.888, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 38.812, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 88.147, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 91.963, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 60.31, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 1019.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 19.633, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 12288, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 9.0}
+{"n": 4096, "file": "site_db/src/kv_gen.lua", "signed_bytes": 1281400}
+{"case": "pk", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 3.177, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.197, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 3.316, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 3227.062, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 17.779, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 4.184, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 7880.0, "commands": {"zadd": 7, "hset": 7, "zrange": 1, "zrem": 8}, "inner": 23.0}
+{"case": "history", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 888.438, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 70.782, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 13.894, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 83.562, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 96.465, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 70.933, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 32, "us": 541.688, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 14.083, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 16384, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 10.0}
+{"n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 1579240}
+{"case": "pk", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.435, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.438, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 2.16, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 3121.188, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 13.282, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 3.243, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 13374.0, "commands": {"zadd": 12, "hset": 12, "zrange": 1, "zrem": 12}, "inner": 37.0}
+{"case": "history", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 729.0, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 80.438, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 13.299, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 95.605, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 87.66, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 82.778, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 32, "us": 713.094, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 17.656, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 256, "hget": 64, "hset": 64, "zrange": 64}, "inner": 10.0}
+{"n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 13608}
+{"case": "pk", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.22, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.117, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.969, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 49.883, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 26.176, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 6.755, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 1268.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 12.754, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 77.597, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 18.516, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 49.47, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 51.282, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 27.587, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 516.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 14.156, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 192, "hget": 64, "hset": 64, "zrange": 64}, "inner": 9.0}
+{"n": 64, "file": "site_db/src/kv_gen.lua", "signed_bytes": 11512}
+{"case": "pk", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.377, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.214, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.043, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 42.08, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 16.765, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 3.711, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 195.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 12.311, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 63.235, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 16.672, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 41.665, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 41.297, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 24.558, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 368.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 15.02, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 16384, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 10.0}
+{"n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 1579112}
+{"case": "pk", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.429, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.241, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 2.429, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 3090.5, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 15.024, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 3.546, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 13979.0, "commands": {"zadd": 12, "hset": 12, "zrange": 1, "zrem": 12}, "inner": 37.0}
+{"case": "history", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 679.062, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 88.865, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 14.362, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 104.237, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 91.907, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 96.205, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 32, "us": 767.125, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 14.062, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 12288, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 9.0}
+{"n": 4096, "file": "site_db/src/kv_gen.lua", "signed_bytes": 1281272}
+{"case": "pk", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.665, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.214, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.319, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 2968.312, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 15.52, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 5.794, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 7042.0, "commands": {"zadd": 7, "hset": 7, "zrange": 1, "zrem": 8}, "inner": 23.0}
+{"case": "history", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 1056.625, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 81.993, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 18.403, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 80.585, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 74.862, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 69.493, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 32, "us": 536.094, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 14.219, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 192, "hget": 64, "hset": 64, "zrange": 64}, "inner": 9.0}
+{"n": 64, "file": "site_db/src/kv_gen.lua", "signed_bytes": 11512}
+{"case": "pk", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.278, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.265, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.159, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 40.995, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 16.539, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 3.607, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 196.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 12.276, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 58.625, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 15.875, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 40.623, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 40.905, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 24.462, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 377.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 16.75, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 256, "hget": 64, "hset": 64, "zrange": 64}, "inner": 10.0}
+{"n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 13608}
+{"case": "pk", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.312, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.18, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 2.157, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 44.599, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 17.457, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 3.759, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 301.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 12.163, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 75.998, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 18.234, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 56.385, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 49.555, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 27.495, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 433.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 12.455, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 12288, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 9.0}
+{"n": 4096, "file": "site_db/src/kv_gen.lua", "signed_bytes": 1281016}
+{"case": "pk", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.527, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.263, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.223, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 2632.688, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 12.734, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 3.396, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 6624.0, "commands": {"zadd": 7, "hset": 7, "zrange": 1, "zrem": 8}, "inner": 23.0}
+{"case": "history", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 628.0, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 63.157, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 12.466, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 78.29, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 71.278, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 83.04, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 32, "us": 659.312, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 17.404, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 16384, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 10.0}
+{"n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 1579496}
+{"case": "pk", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.572, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.208, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 2.567, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 3023.375, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 13.821, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 3.578, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 13241.0, "commands": {"zadd": 12, "hset": 12, "zrange": 1, "zrem": 12}, "inner": 37.0}
+{"case": "history", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 696.5, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 82.74, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 14.299, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 115.885, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 107.505, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 86.237, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 32, "us": 715.812, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 18.016, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 256, "hget": 64, "hset": 64, "zrange": 64}, "inner": 10.0}
+{"n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 13608}
+{"case": "pk", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.298, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.172, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 2.079, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 42.903, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 17.155, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 3.518, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 332.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1024, "us": 11.945, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 74.815, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 64, "us": 16.719, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 45.655, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 47.127, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 25.363, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 419.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 13.953, "commands": {"incr": 64, "time": 64, "hsetnx": 64, "zadd": 192, "hget": 64, "hset": 64, "zrange": 64}, "inner": 9.0}
+{"n": 64, "file": "site_db/src/kv_gen.lua", "signed_bytes": 11512}
+{"case": "pk", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.186, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.1, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.919, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 38.889, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "conflict", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 15.253, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 3.301, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 161.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 2}, "inner": 5.0}
+{"case": "history", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1024, "us": 11.586, "commands": {"zrange": 1024}, "inner": 1.0}
+{"case": "mail_join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 57.242, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 64, "us": 15.0, "commands": {"incr": 71, "time": 64, "hsetnx": 71, "zadd": 352, "hget": 64, "hset": 7}, "inner": 9.828125}
+{"case": "join", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 38.612, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 40.907, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 23.242, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 64, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 320.0, "commands": {"hdel": 1, "zrange": 1, "zrem": 6, "hmget": 1}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 13.754, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 16384, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 10.0}
+{"n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "signed_bytes": 1580584}
+{"case": "pk", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.275, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 1.098, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 3000, "us": 2.109, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 2956.75, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1000, "us": 13.458, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 2000, "us": 3.079, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 1, "us": 14087.0, "commands": {"zadd": 12, "hset": 12, "zrange": 1, "zrem": 12}, "inner": 37.0}
+{"case": "history", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 16, "us": 611.875, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 78.645, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 4096, "us": 13.245, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 95.438, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 88.58, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 400, "us": 81.775, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "/Users/z/.gemini/antigravity/brain/9f21414a-03a8-4bc3-973d-da33fd3b032c/scratch/site_db_before.lua", "calls": 32, "us": 695.062, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 11.763, "commands": {"incr": 4096, "time": 4096, "hsetnx": 4096, "zadd": 12288, "hget": 4096, "hset": 4096, "zrange": 4096}, "inner": 9.0}
+{"n": 4096, "file": "site_db/src/kv_gen.lua", "signed_bytes": 1281272}
+{"case": "pk", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.428, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "unique", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 1.201, "commands": {"hget": 3000}, "inner": 1.0}
+{"case": "first", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 3000, "us": 2.181, "commands": {"zrange": 3000}, "inner": 1.0}
+{"case": "list", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 2603.938, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "conflict", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1000, "us": 11.646, "commands": {"time": 1000, "zadd": 2000, "hget": 2000, "hset": 1000, "zrange": 1000, "zrem": 2000}, "inner": 9.0}
+{"case": "mix90", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 2000, "us": 3.131, "commands": {"time": 193, "zadd": 386, "hget": 386, "hset": 193, "zrange": 2000, "zrem": 386}, "inner": 1.772}
+{"case": "update", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 1, "us": 6438.0, "commands": {"zadd": 7, "hset": 7, "zrange": 1, "zrem": 8}, "inner": 23.0}
+{"case": "history", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 16, "us": 584.0, "commands": {"zrange": 16}, "inner": 1.0}
+{"case": "mail_join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 59.398, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "log_insert", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 4096, "us": 11.398, "commands": {"incr": 4103, "time": 4096, "hsetnx": 4103, "zadd": 22528, "hget": 4096, "hset": 7}, "inner": 9.505126953125}
+{"case": "join", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 74.838, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "deep", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 70.522, "commands": {"zrange": 400, "hmget": 800}, "inner": 3.0}
+{"case": "range", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 400, "us": 66.86, "commands": {"hget": 400, "zrange": 400, "hmget": 400}, "inner": 3.0}
+{"case": "delete", "n": 4096, "file": "site_db/src/kv_gen.lua", "calls": 32, "us": 503.125, "commands": {"hdel": 32, "zrange": 32, "zrem": 192, "hmget": 32}, "inner": 9.0}
+{"case": "wide_insert", "n": 64, "file": "wide", "calls": 64, "us": 8.156, "commands": {"hexists": 128, "zadd": 64, "hset": 128}, "inner": 5.0}
+{"case": "count_64", "n": 64, "file": "wide", "calls": 1000, "us": 2.656, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_32", "n": 64, "file": "wide", "calls": 1000, "us": 2.781, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 64, "file": "wide", "calls": 1000, "us": 2.879, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 64, "file": "wide", "calls": 1000, "us": 1.759, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 64, "file": "wide", "calls": 1000, "us": 2.395, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 64, "file": "wide", "calls": 512, "us": 42.377, "commands": {"zrange": 512}, "inner": 1.0}
+{"case": "wide_update", "n": 64, "file": "wide", "calls": 1, "us": 278.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_delete", "n": 64, "file": "wide", "calls": 1, "us": 164.0, "commands": {"hdel": 2, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_insert", "n": 4096, "file": "wide", "calls": 4096, "us": 6.301, "commands": {"hexists": 8192, "zadd": 4096, "hset": 8192}, "inner": 5.0}
+{"case": "count_4096", "n": 4096, "file": "wide", "calls": 1000, "us": 1.896, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_2048", "n": 4096, "file": "wide", "calls": 1000, "us": 1.984, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 4096, "file": "wide", "calls": 1000, "us": 1.923, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 4096, "file": "wide", "calls": 1000, "us": 2.024, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 4096, "file": "wide", "calls": 1000, "us": 2.362, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 4096, "file": "wide", "calls": 10, "us": 1347.6, "commands": {"zrange": 50}, "inner": 5.0}
+{"case": "wide_update", "n": 4096, "file": "wide", "calls": 1, "us": 9752.0, "commands": {"zadd": 9, "hset": 9, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 29.0}
+{"case": "wide_delete", "n": 4096, "file": "wide", "calls": 1, "us": 5800.0, "commands": {"hdel": 10, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 21.0}
+{"case": "wide_insert", "n": 64, "file": "wide", "calls": 64, "us": 21.234, "commands": {"hexists": 128, "zadd": 64, "hset": 128}, "inner": 5.0}
+{"case": "count_64", "n": 64, "file": "wide", "calls": 1000, "us": 4.974, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_32", "n": 64, "file": "wide", "calls": 1000, "us": 2.689, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 64, "file": "wide", "calls": 1000, "us": 2.636, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 64, "file": "wide", "calls": 1000, "us": 1.778, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 64, "file": "wide", "calls": 1000, "us": 2.232, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 64, "file": "wide", "calls": 512, "us": 41.611, "commands": {"zrange": 512}, "inner": 1.0}
+{"case": "wide_update", "n": 64, "file": "wide", "calls": 1, "us": 242.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_delete", "n": 64, "file": "wide", "calls": 1, "us": 156.0, "commands": {"hdel": 2, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_insert", "n": 4096, "file": "wide", "calls": 4096, "us": 6.135, "commands": {"hexists": 8192, "zadd": 4096, "hset": 8192}, "inner": 5.0}
+{"case": "count_4096", "n": 4096, "file": "wide", "calls": 1000, "us": 1.77, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_2048", "n": 4096, "file": "wide", "calls": 1000, "us": 2.055, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 4096, "file": "wide", "calls": 1000, "us": 1.954, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 4096, "file": "wide", "calls": 1000, "us": 1.882, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 4096, "file": "wide", "calls": 1000, "us": 2.282, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 4096, "file": "wide", "calls": 10, "us": 1308.5, "commands": {"zrange": 50}, "inner": 5.0}
+{"case": "wide_update", "n": 4096, "file": "wide", "calls": 1, "us": 10865.0, "commands": {"zadd": 9, "hset": 9, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 29.0}
+{"case": "wide_delete", "n": 4096, "file": "wide", "calls": 1, "us": 4902.0, "commands": {"hdel": 10, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 21.0}
+{"case": "wide_insert", "n": 64, "file": "wide", "calls": 64, "us": 7.188, "commands": {"hexists": 128, "zadd": 64, "hset": 128}, "inner": 5.0}
+{"case": "count_64", "n": 64, "file": "wide", "calls": 1000, "us": 5.153, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_32", "n": 64, "file": "wide", "calls": 1000, "us": 2.642, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 64, "file": "wide", "calls": 1000, "us": 2.568, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 64, "file": "wide", "calls": 1000, "us": 1.734, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 64, "file": "wide", "calls": 1000, "us": 2.268, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 64, "file": "wide", "calls": 512, "us": 40.674, "commands": {"zrange": 512}, "inner": 1.0}
+{"case": "wide_update", "n": 64, "file": "wide", "calls": 1, "us": 332.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_delete", "n": 64, "file": "wide", "calls": 1, "us": 168.0, "commands": {"hdel": 2, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_insert", "n": 4096, "file": "wide", "calls": 4096, "us": 5.938, "commands": {"hexists": 8192, "zadd": 4096, "hset": 8192}, "inner": 5.0}
+{"case": "count_4096", "n": 4096, "file": "wide", "calls": 1000, "us": 1.717, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_2048", "n": 4096, "file": "wide", "calls": 1000, "us": 1.971, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 4096, "file": "wide", "calls": 1000, "us": 1.908, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 4096, "file": "wide", "calls": 1000, "us": 1.973, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 4096, "file": "wide", "calls": 1000, "us": 2.398, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 4096, "file": "wide", "calls": 10, "us": 1307.8, "commands": {"zrange": 50}, "inner": 5.0}
+{"case": "wide_update", "n": 4096, "file": "wide", "calls": 1, "us": 9877.0, "commands": {"zadd": 9, "hset": 9, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 29.0}
+{"case": "wide_delete", "n": 4096, "file": "wide", "calls": 1, "us": 4705.0, "commands": {"hdel": 10, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 21.0}
+{"case": "wide_insert", "n": 64, "file": "wide", "calls": 64, "us": 6.484, "commands": {"hexists": 128, "zadd": 64, "hset": 128}, "inner": 5.0}
+{"case": "count_64", "n": 64, "file": "wide", "calls": 1000, "us": 4.541, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_32", "n": 64, "file": "wide", "calls": 1000, "us": 2.517, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 64, "file": "wide", "calls": 1000, "us": 2.635, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 64, "file": "wide", "calls": 1000, "us": 1.655, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 64, "file": "wide", "calls": 1000, "us": 2.464, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 64, "file": "wide", "calls": 512, "us": 40.434, "commands": {"zrange": 512}, "inner": 1.0}
+{"case": "wide_update", "n": 64, "file": "wide", "calls": 1, "us": 228.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_delete", "n": 64, "file": "wide", "calls": 1, "us": 162.0, "commands": {"hdel": 2, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_insert", "n": 4096, "file": "wide", "calls": 4096, "us": 6.287, "commands": {"hexists": 8192, "zadd": 4096, "hset": 8192}, "inner": 5.0}
+{"case": "count_4096", "n": 4096, "file": "wide", "calls": 1000, "us": 1.901, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_2048", "n": 4096, "file": "wide", "calls": 1000, "us": 1.977, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 4096, "file": "wide", "calls": 1000, "us": 1.99, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 4096, "file": "wide", "calls": 1000, "us": 2.1, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 4096, "file": "wide", "calls": 1000, "us": 2.529, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 4096, "file": "wide", "calls": 10, "us": 1358.6, "commands": {"zrange": 50}, "inner": 5.0}
+{"case": "wide_update", "n": 4096, "file": "wide", "calls": 1, "us": 9687.0, "commands": {"zadd": 9, "hset": 9, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 29.0}
+{"case": "wide_delete", "n": 4096, "file": "wide", "calls": 1, "us": 4987.0, "commands": {"hdel": 10, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 21.0}
+{"case": "wide_insert", "n": 64, "file": "wide", "calls": 64, "us": 10.859, "commands": {"hexists": 128, "zadd": 64, "hset": 128}, "inner": 5.0}
+{"case": "count_64", "n": 64, "file": "wide", "calls": 1000, "us": 4.877, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_32", "n": 64, "file": "wide", "calls": 1000, "us": 2.713, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 64, "file": "wide", "calls": 1000, "us": 2.785, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 64, "file": "wide", "calls": 1000, "us": 1.707, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 64, "file": "wide", "calls": 1000, "us": 2.267, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 64, "file": "wide", "calls": 512, "us": 41.77, "commands": {"zrange": 512}, "inner": 1.0}
+{"case": "wide_update", "n": 64, "file": "wide", "calls": 1, "us": 222.0, "commands": {"zadd": 1, "hset": 1, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_delete", "n": 64, "file": "wide", "calls": 1, "us": 154.0, "commands": {"hdel": 2, "zrange": 1, "zrem": 1, "hmget": 1}, "inner": 5.0}
+{"case": "wide_insert", "n": 4096, "file": "wide", "calls": 4096, "us": 6.354, "commands": {"hexists": 8192, "zadd": 4096, "hset": 8192}, "inner": 5.0}
+{"case": "count_4096", "n": 4096, "file": "wide", "calls": 1000, "us": 1.971, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_2048", "n": 4096, "file": "wide", "calls": 1000, "us": 2.176, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_1", "n": 4096, "file": "wide", "calls": 1000, "us": 1.971, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "count_0", "n": 4096, "file": "wide", "calls": 1000, "us": 2.099, "commands": {"zlexcount": 1000}, "inner": 1.0}
+{"case": "max", "n": 4096, "file": "wide", "calls": 1000, "us": 2.578, "commands": {"zrange": 1000}, "inner": 1.0}
+{"case": "top_8", "n": 4096, "file": "wide", "calls": 10, "us": 1328.2, "commands": {"zrange": 50}, "inner": 5.0}
+{"case": "wide_update", "n": 4096, "file": "wide", "calls": 1, "us": 9937.0, "commands": {"zadd": 9, "hset": 9, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 29.0}
+{"case": "wide_delete", "n": 4096, "file": "wide", "calls": 1, "us": 4883.0, "commands": {"hdel": 10, "zrange": 1, "zrem": 5, "hmget": 5}, "inner": 21.0}

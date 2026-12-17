@@ -1,0 +1,7 @@
+*.rlib
+.codegraph/
+node_modules/
+target/
+/sh
+/sh/
+/skill/*

@@ -1,0 +1,11 @@
+name: fx
+scope: site
+depends:
+  - audit
+writes:
+  - audit_log
+  - audit_action
+rust:
+  crate: base0_fx_raw
+  trait_mod: raw
+  generate: true

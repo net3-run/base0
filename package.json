@@ -1,0 +1,21 @@
+{
+  "type": "module",
+  "workspaces": [
+    "pkg/*",
+    "web"
+  ],
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@1-/mdt": "^0.1.14",
+    "@1-/oslang": "^0.1.2",
+    "@1-/read": "^0.1.1",
+    "@3-/cargo_upgrade": "^0.1.4",
+    "@3-/write": "^0.1.2",
+    "@dagger.io/dagger": "^0.21.12",
+    "husky": "^9.1.7",
+    "yargs": "^18.2.1",
+    "zx": "^8.8.5"
+  }
+}

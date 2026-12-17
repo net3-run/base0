@@ -1,0 +1,12 @@
+name: org
+scope: site
+depends:
+  - audit
+  - iam
+writes:
+  - audit_log
+  - audit_action
+rust:
+  crate: base0_org_raw
+  trait_mod: raw
+  generate: true

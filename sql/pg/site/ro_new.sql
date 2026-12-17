@@ -1,0 +1,2 @@
+-- Create the internal read-only group role for a site.
+CREATE ROLE $[ro] NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION INHERIT;

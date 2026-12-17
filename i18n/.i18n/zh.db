@@ -1,0 +1,110 @@
+$HEeqyd-vGL-DsK8IIduJkQ
+6fax0CzM9pfrx6H3L7ckfQ # base0 架构设计与开发流程
+9wr3fc0wlP5xF3QBBL2LLg `base0` 是多租户应用底座，包含平台控制面 `base0` 与站点数据面 `site_db` 两套模型。系统以 PostgreSQL 19 SQL 为唯一定义源，经 `base0_gen` 编译为 Rust SQL 常量及 Valkey 端 Lua 脚本，在 PostgreSQL 与 Valkey 两套存储后端之间保持一致的语义。
+Lv3KKm9BrznR98AYaApe_Q # 模块分层
+cM4ux7-3TRs2DwF5PQYqMA 应用接口层：`base0`（`pg` / `kv` / `full`）与 `site_db`（`pg` / `kv` / `full`）。
+_b-shaBWlpPDdYYiDREo4w 存储实现层：PostgreSQL 端 `base0_pg` / `site_db_pg`（基于 `base0_sql` 与 `hipg`）；Valkey 端 `base0_kv` / `site_db_kv`（基于 `hivk` 与 `kv_gen.lua`）。
+EiWQItDqiy6xwgzap6vvXg 抽象与运行时层：`base0_trait`（模型与 Trait）、`site_router`（`pg` / `kv` / `full` 主机路由与按站 LRU 缓存）、`base0_sql`（`sql/` 产物）。
+Biq_k3CldcjIr9YjAIgieg 编译期代码生成：`base0_gen` 将 `sql/ddl/*` 与 `sql/fn/*` 编译为 `sql/src/lib.rs` 及各 `*_kv/src/kv_gen.{lua,rs}`。
+FtYvcsKBxnI-iyvw5B5SLQ 工作区 crate 职责如下：
+KO1yRj1vLmPKXRLgkB1dFg `base0_gen`：解析 `sql/` 中的建表与函数定义，生成 PostgreSQL 端 Rust SQL 模块与 Valkey 端 Lua/Rust 绑定。
+oYbYtEO0-gsDXScTZ2nT-A `base0_sql`（位于 `sql/`）：存放生成的建表语句、升级脚本和函数常量，供测试及双端实现引用。
+We_mrX3awzGYjPjyl44i-A `base0_trait`：定义控制面与数据面的数据模型与存储 Trait 接口。
+XY7ZyJrl9CBxYGJpYM7vHw `base0_pg` / `site_db_pg`：基于 `hipg`（`Conn`、`pgext`、`quote`）执行原生 SQL 的 PostgreSQL 后端实现。
+rCsY3eIuEBmeq97z52ov1w `base0_kv` / `site_db_kv`：直接基于 `hivk`（`FuncClient`、`OptRow`、`hivk::bin`）与生成的 `kv_gen.lua` / `kv_gen.rs` 的 Valkey 后端实现。
+KnHE2u0ESjfuwIVjej6i3A `base0` / `site_db`：门面 crate，通过 `pg`、`kv`、`full` 特性按需编译单个或双后端。
+NcJnCbRyCwJiFzwJJ9HjEQ `site_router`：负责 PostgreSQL（`SiteRouter`）与 Valkey（`KvSiteRouter`）多租户场景下按主机名解析站点及 LRU 缓存每站点连接。
+Iqi5B5EJABfjOa7er31bHQ # 核心设计要点
+KBw2R_nDjCwmgiNV2lftQQ # 单一 SQL 真相源与编译期代码生成
+Vh_PIlA3wklPoREUbEPxGg 数据结构与查询函数统一编写在 `sql/ddl/` 和 `sql/fn/` 下：
+Wk7HQyg93ORSbiDXNC_wJg 站点数据面：`sql/ddl/site/` 与 `sql/fn/site/<domain>/<op>.sql`（对应 `site_db_kv`）。
+B9eUzLqE7HS0EebqUkUrTQ 平台控制面：`sql/ddl/site0/` 与 `sql/fn/site0/<domain>/<op>.sql`（对应 `base0_kv`）。
+_JsYZHzP6KjxQLlLe5u_sw 扩展与迁移：`sql/ddl/ext.sql` 与 `sql/up/`。
+wYltryUykBTB0FmuOiSpoA 执行 `cargo run -q -p base0_gen`（或 `pg` / `kv` 子命令）生成以下产物：
+6ewKRmsDuY4mHpBN1-L7ag `sql/src/lib.rs`
+pMwjovXoyykhLVYivXbd9Q `site_db_kv/src/kv_gen.lua` 与 `site_db_kv/src/kv_gen.rs`
+JycqbLSk11mqabTTZ22SgA `base0_kv/src/kv_gen.lua` 与 `base0_kv/src/kv_gen.rs`
+W3_ZORhQrwutJLsnQGI6Og # Valkey 编译器与静态优化
+6v28K83mqFMdTz7HkFfnKg `base0_gen` 将 SQL 编译为 Valkey + Lua 时执行静态分析与代码精简：
+XOCbBzJicera15b9YH0xDg 二进制编码与行打包：主表存放于 `t:<table>` Hash，主键作为 8 字节大端 Hash 字段名，定长非空列按固定偏移打包在记录头部，变长列与可空列顺序追加其后。
+kvlreC9_gLgAUX-plIChzQ 编译期索引校验：扫描函数内查询与排序访问路径，校验 `sql/ddl/` 中是否已声明匹配索引，缺少索引时在生成阶段直接报错。
+7MCBWpFbFWqYqtk2kR7Jng 索引键映射与差分维护：唯一索引映射为 `u:<idx>`，普通二级索引映射为 `i:<idx>` 有序集合或辅助结构；更新记录时仅在索引列或部分索引谓词发生实际变化时维护对应索引项。
+2ge_CdRgona8oD7JcjE91g 死表与死索引消除：根据 `sql/fn/` 的实际读写集合做可达性分析，跳过未被引用的辅助表与 ZSet 维护代码。
+d1txrusceM8DQIwa-F8r2w 按需 DAG 运行时与独立脚本输出：`lua_rt` 将 Lua 辅助函数组织为按需依赖的有向无环图，仅生成实际用到的运行时函数；每张表只声明单个局部表 `T_<table>` 并挂载表级方法，控制顶层局部变量数量；脚本输出到独立 `.lua` 文件，并由 `kv_gen.rs` 通过 `include_str!("kv_gen.lua")` 引入。
+WKdy9-BuUBkJWxTV3Dw2vw 事务与并发语义对齐：`sql/fn/` 允许以 `pg_catalog.pg_advisory_xact_lock(...)` 作为前导并发控制语句（PostgreSQL 端事务级互斥，Valkey 端因 Lua 原子执行自动忽略），结合 `hivk::FuncClient` 单核单飞装载门控与 `pipe_raw` / `pipe_exec` 流水线降低网络往返与并发加载开销。
+dWJ1E5554Xfkngm-MiQk3A # 双后端隔离与无状态多节点高可用
+-3psPsB8sw7JT9y_46_ImQ 门面特性隔离：`base0`、`site_db` 与 `site_router` 通过 `pg`、`kv`、`full` 特性隔离依赖，仅启用单一后端时不引入另一套存储驱动；可叠加 `peer`、`tls`、`uri`、`dns` 特性启用多节点高可用与传输能力。
+mUkx3rngTDhtnjPTDjT_9w 多租户隔离：PostgreSQL 端为站点分配独立库与主角色 `site$<id>`（根库默认 `site$0`），并由 `site_router::SiteRouter`（单机）或 `site_router::PeerSiteRouter`（多对等节点高可用）按主机名路由和缓存连接；Valkey / AnyDB 端通过 `db=0` 控制面与各站点 `db=N` 逻辑库及 ACL 进行隔离（支持 `unlimited_db()` 解除 1024 逻辑库上限），并由 `site_router::KvSiteRouter` 按主机名路由和复用连接。
+0DfSyz_QmnJBQ-jlPD56kQ AnyDB 无状态对等节点高可用：计算层多个对等节点共享底层分布式存储且彼此无状态，启用 `peer` 特性后，可通过 `base0_pg::Conf::from_pg`（配合 `hipg::Conf` 的多主机 `host` / `priority` / `cooldown` / `target_session`）与 `base0_kv::Conf::from_vk`（配合 `hivk::Conf` 的多地址 `addr` / `peer` / `balance` / `cooldown`）构建带权重负载均衡、指数冷却与单飞自动故障切换的客户端句柄。
+hJH7hHmPYJMAWSuiRTU_kA # 开发流程
+izzFZY6BLptLrqmFmA3NOQ 从修改 SQL 到完成双后端交付，按以下流程执行：
+wx7yOi91LOoe_Ypfxy7sZA 规范预读
+xdiYnSYlzTcFbQMnrZsQOw 开发前先阅读 `./skill/rust.md` 掌握代码规范；定位现有符号优先使用 `./search.sh "<符号名或问题>"`。
+lxhrzX7wiCiFaugTA4oXPw 设计表、索引与升级脚本
+fsZCaEQrgH6eOkVezcIbvg 在 `sql/ddl/site/` 或 `sql/ddl/site0/` 中定义表结构、主键、唯一约束及查询所需索引；涉及存量结构变更时，同步补充 `sql/up/` 升级脚本。
+5frgUOoWTHc7_6JsBcpZ1w 编写单语句 SQL 函数
+ZaMF3nifV0B8TGCc4aCHGg 在 `sql/fn/site/<domain>/<op>.sql` 或 `sql/fn/site0/<domain>/<op>.sql` 中编写数据库函数，确保访问路径能够命中已声明的索引。
+ZotqF8NFgrJg-xgWjUqeBQ 运行代码生成
+jY3hSjpJRVp6196XudHbsw 执行 `cargo run -q -p base0_gen`（修改 `sql/` 或 `base0_gen/` 时，`.husky/pre-commit` 会在提交阶段自动运行并暂存产物），更新 `sql/src/lib.rs` 与 `*_kv/src/kv_gen.{lua,rs}`。若触发缺索引报错，回到第 2 步补齐索引。
+I_fIB8-5jmoaWRxIcAydSA 补齐 Trait、双后端实现与门面导出
+hdUHxrAUJzS9MAedJvXIJg 按需在 `base0_trait` 添加模型与方法签名，并在 `*_pg`、`*_kv` 以及 `base0` / `site_db` 门面中完成实现与导出；`kv` 端直接调用 `kv_gen` 生成的 Lua 函数。
+_uqn66Lwf8i5gKhm1JIapQ 静态检查、测试与文档同步
+KRKYS81qNNxQHz92f_rSdg 代码检查：`./sh/clippy.sh`
+ZlvzpEo0Aysf4OxFys4a6Q 单元测试：`./test.sh`
+-PHvMgsDVROLMomttL9rMg 集成与双端一致性测试：`./test.pg.sh`、`./test.vk.sh`、`./test.diff.sh`
+rxIbP0183L_BJyXaWwTHGg 审查与文档：完成后对照 `./skill/rust.md` 审查代码，并对照 `./skill/doc.md` 修订相关文档。
+@arch.md/en/HEeqyd-vGL-DsK8IIduJkQ
+6fax0CzM9pfrx6H3L7ckfQ # base0 Architecture Design and Development Process
+9wr3fc0wlP5xF3QBBL2LLg `base0` is the foundation for multi-tenant applications, comprising two model sets: the platform control plane `base0` and the site data plane `site_db`. The system uses PostgreSQL 19 SQL as the sole source of definition, compiled by `base0_gen` into Rust SQL constants and Valkey-side Lua scripts, maintaining consistent semantics across both PostgreSQL and Valkey storage backends.
+Lv3KKm9BrznR98AYaApe_Q # Module Layering
+cM4ux7-3TRs2DwF5PQYqMA Application interface layer: `base0` (`pg` / `kv` / `full`) and `site_db` (`pg` / `kv` / `full`).
+_b-shaBWlpPDdYYiDREo4w Storage implementation layer: PostgreSQL side `base0_pg` / `site_db_pg` (built on `base0_sql` and `hipg`); Valkey side `base0_kv` / `site_db_kv` (built on `hivk` and `kv_gen.lua`).
+EiWQItDqiy6xwgzap6vvXg Abstraction and runtime layer: `base0_trait` (models and traits), `site_router` (host routing for `pg` / `kv` / `full` and per-site LRU cache), `base0_sql` (`sql/` artifacts).
+Biq_k3CldcjIr9YjAIgieg Compile-time code generation: `base0_gen` compiles `sql/ddl/*` and `sql/fn/*` into `sql/src/lib.rs` and each `*_kv/src/kv_gen.{lua,rs}`.
+FtYvcsKBxnI-iyvw5B5SLQ Workspace crate responsibilities are as follows:
+KO1yRj1vLmPKXRLgkB1dFg `base0_gen`: Parses table-creation and function definitions in `sql/`, generating Rust SQL modules for PostgreSQL and Lua/Rust bindings for Valkey.
+oYbYtEO0-gsDXScTZ2nT-A `base0_sql` (located in `sql/`): Stores generated CREATE TABLE statements, upgrade scripts, and function constants for reference by tests and both backend implementations.
+We_mrX3awzGYjPjyl44i-A `base0_trait`: Defines data models and storage Trait interfaces for the control plane and data plane.
+XY7ZyJrl9CBxYGJpYM7vHw `base0_pg` / `site_db_pg`: PostgreSQL backend implementation that executes native SQL on top of `hipg` (`Conn`, `pgext`, `quote`).
+rCsY3eIuEBmeq97z52ov1w `base0_kv` / `site_db_kv`: Valkey backend implementation built directly on `hivk` (`FuncClient`, `OptRow`, `hivk::bin`) and the generated `kv_gen.lua` / `kv_gen.rs`.
+KnHE2u0ESjfuwIVjej6i3A `base0` / `site_db`: Facade crates that compile a single or dual backend on demand via the `pg`, `kv`, and `full` features.
+NcJnCbRyCwJiFzwJJ9HjEQ `site_router`: In multi-tenant scenarios for PostgreSQL (`SiteRouter`) and Valkey (`KvSiteRouter`), resolves sites by hostname and maintains LRU caches of per-site connections.
+Iqi5B5EJABfjOa7er31bHQ # Core Design Highlights
+KBw2R_nDjCwmgiNV2lftQQ # Single SQL Source of Truth and Compile-Time Code Generation
+Vh_PIlA3wklPoREUbEPxGg Data structures and query functions are uniformly authored under `sql/ddl/` and `sql/fn/`:
+Wk7HQyg93ORSbiDXNC_wJg Site data plane: `sql/ddl/site/` and `sql/fn/site/<domain>/<op>.sql` (corresponding to `site_db_kv`).
+B9eUzLqE7HS0EebqUkUrTQ Platform control plane: `sql/ddl/site0/` and `sql/fn/site0/<domain>/<op>.sql` (corresponding to `base0_kv`).
+_JsYZHzP6KjxQLlLe5u_sw Extensions and migrations: `sql/ddl/ext.sql` and `sql/up/`.
+wYltryUykBTB0FmuOiSpoA Run `cargo run -q -p base0_gen` (or the `pg` / `kv` subcommand) to generate the following artifacts:
+6ewKRmsDuY4mHpBN1-L7ag `sql/src/lib.rs`
+pMwjovXoyykhLVYivXbd9Q `site_db_kv/src/kv_gen.lua` and `site_db_kv/src/kv_gen.rs`
+JycqbLSk11mqabTTZ22SgA `base0_kv/src/kv_gen.lua` and `base0_kv/src/kv_gen.rs`
+W3_ZORhQrwutJLsnQGI6Og # Valkey Compiler and Static Optimization
+6v28K83mqFMdTz7HkFfnKg When compiling SQL into Valkey + Lua, `base0_gen` performs static analysis and code simplification:
+XOCbBzJicera15b9YH0xDg Binary encoding and row packing: Primary tables are stored in `t:<table>` Hashes with primary keys as 8-byte big-endian Hash field names; fixed-length non-nullable columns are packed at fixed offsets in the record header, while variable-length and nullable columns are appended sequentially thereafter.
+kvlreC9_gLgAUX-plIChzQ Compile-time index validation: Scans query and sort access paths within functions to verify that matching indexes are declared in `sql/ddl/`; missing indexes cause a direct error at the generation stage.
+7MCBWpFbFWqYqtk2kR7Jng Index key mapping and delta maintenance: Unique indexes are mapped to `u:<idx>`, and ordinary secondary indexes to `i:<idx>` ordered sets or auxiliary structures; on record updates, the corresponding index entry is maintained only when the indexed column or partial index predicate actually changes.
+2ge_CdRgona8oD7JcjE91g Dead table and dead index elimination: Performs reachability analysis based on the actual read/write set in `sql/fn/` to skip unreferenced auxiliary tables and ZSet maintenance code.
+d1txrusceM8DQIwa-F8r2w On-demand DAG runtime and standalone script output: `lua_rt` organizes Lua helper functions into a directed acyclic graph with on-demand dependencies, generating only the runtime functions actually used; each table declares a single local table `T_<table>` with attached table-level methods to control the number of top-level local variables; scripts are output to standalone `.lua` files and imported by `kv_gen.rs` via `include_str!("kv_gen.lua")`.
+WKdy9-BuUBkJWxTV3Dw2vw Transaction and concurrency semantics alignment: `sql/fn/` permits `pg_catalog.pg_advisory_xact_lock(...)` as a leading concurrency-control statement (transaction-level mutual exclusion on the PostgreSQL side; automatically ignored on the Valkey side due to Lua atomic execution), combined with `hivk::FuncClient` single-core single-flight load gating and `pipe_raw` / `pipe_exec` pipelines to reduce network round-trips and concurrent loading overhead.
+dWJ1E5554Xfkngm-MiQk3A # Dual-Backend Isolation and Stateless Multi-Node High Availability
+-3psPsB8sw7JT9y_46_ImQ Facade feature isolation: `base0`, `site_db`, and `site_router` isolate dependencies via the `pg`, `kv`, and `full` features; enabling only a single backend does not pull in the other storage driver. The `peer`, `tls`, `uri`, and `dns` features can be layered on to enable multi-node high availability and transport capabilities.
+mUkx3rngTDhtnjPTDjT_9w Multi-tenant isolation: On the PostgreSQL side, each site is assigned a dedicated database and a primary role `site$<id>` (the root database defaults to `site$0`); connections are routed and cached by hostname via `site_router::SiteRouter` (single-node) or `site_router::PeerSiteRouter` (multi-peer-node high availability). On the Valkey / AnyDB side, isolation is enforced through the `db=0` control plane, each site's `db=N` logical database, and its ACLs (supports `unlimited_db()` to lift the 1024 logical database limit); connections are routed and reused by hostname via `site_router::KvSiteRouter`.
+0DfSyz_QmnJBQ-jlPD56kQ AnyDB stateless peer-node high availability: Multiple peer nodes in the compute layer share the underlying distributed storage and are stateless with respect to one another. After enabling the `peer` feature, client handles with weighted load balancing, exponential backoff, and single-flight automatic failover can be built using `base0_pg::Conf::from_pg` (combined with `hipg::Conf`'s multi-host `host` / `priority` / `cooldown` / `target_session`) and `base0_kv::Conf::from_vk` (combined with `hivk::Conf`'s multi-address `addr` / `peer` / `balance` / `cooldown`).
+hJH7hHmPYJMAWSuiRTU_kA # Development Workflow
+izzFZY6BLptLrqmFmA3NOQ From modifying SQL to completing dual-backend delivery, follow the steps below:
+wx7yOi91LOoe_Ypfxy7sZA Read the Standards First
+xdiYnSYlzTcFbQMnrZsQOw Before starting development, read `./skill/rust.md` to understand the coding standards; to locate existing symbols, prefer `./search.sh "<symbol_name_or_issue>"`.
+lxhrzX7wiCiFaugTA4oXPw Design Tables, Indexes, and Upgrade Scripts
+fsZCaEQrgH6eOkVezcIbvg Define table structures, primary keys, unique constraints, and indexes required for queries in `sql/ddl/site/` or `sql/ddl/site0/`; when modifying existing schema, add corresponding upgrade scripts to `sql/up/`.
+5frgUOoWTHc7_6JsBcpZ1w Write Single-Statement SQL Functions
+ZaMF3nifV0B8TGCc4aCHGg Write database functions in `sql/fn/site/<domain>/<op>.sql` or `sql/fn/site0/<domain>/<op>.sql`, ensuring that access paths can hit the declared indexes.
+ZotqF8NFgrJg-xgWjUqeBQ Run Code Generation
+jY3hSjpJRVp6196XudHbsw Run `cargo run -q -p base0_gen` (when `sql/` or `base0_gen/` is modified, `.husky/pre-commit` will automatically execute and stage the generated artifacts during commit) to update `sql/src/lib.rs` and `*_kv/src/kv_gen.{lua,rs}`. If a missing-index error is triggered, go back to step 2 and add the index.
+I_fIB8-5jmoaWRxIcAydSA Complete Traits, Dual-Backend Implementations, and Facade Exports
+hdUHxrAUJzS9MAedJvXIJg Add model definitions and method signatures to `base0_trait` as needed, and complete the implementations and exports in `*_pg`, `*_kv`, and the `base0` / `site_db` facades; the `kv` side directly calls the Lua functions generated by `kv_gen`.
+_uqn66Lwf8i5gKhm1JIapQ Static Checks, Tests, and Doc Synchronization
+KRKYS81qNNxQHz92f_rSdg Code lint: `./sh/clippy.sh`
+ZlvzpEo0Aysf4OxFys4a6Q Unit tests: `./test.sh`
+-PHvMgsDVROLMomttL9rMg Integration and dual-backend consistency tests: `./test.pg.sh`, `./test.vk.sh`, `./test.diff.sh`
+rxIbP0183L_BJyXaWwTHGg Review and documentation: upon completion, review the code against `./skill/rust.md` and revise the relevant documentation according to `./skill/doc.md`.

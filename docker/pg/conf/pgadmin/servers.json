@@ -1,0 +1,18 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "site$0",
+      "Group": "Servers",
+      "Host": "db",
+      "Port": 5432,
+      "MaintenanceDB": "site$0",
+      "Username": "postgres",
+      "SSLMode": "prefer",
+      "PasswordExecCommand": "printenv POSTGRES_PASSWORD",
+      "ConnectionParameters": {
+        "sslmode": "prefer",
+        "connect_timeout": 10
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+name: mig
+scope: site
+rust:
+  crate: base0_mig_raw
+  trait_mod: raw
+  generate: true

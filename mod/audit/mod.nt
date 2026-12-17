@@ -1,0 +1,6 @@
+name: audit
+scope: site
+rust:
+  crate: base0_audit_raw
+  trait_mod: raw
+  generate: true

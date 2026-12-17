@@ -1,0 +1,9 @@
+set -x
+if ! git diff --cached --quiet -- 'sql/ddl/*' 'mod/*' 'base0_gen.nt' 'sql/pg/*' 'sql/up/*' 'gen/*'; then
+  cargo run -q -p base0_gen
+  git add -- 'sql/src/lib.rs' 'sql/gen/' 'sql/lock/' 'mod/*/src/raw_gen.rs' 'site_db/src/kv_gen.lua' 'site_db/src/raw_gen.rs' 'trait/src/site0_raw_gen.rs' 'pg/src/raw_gen.rs' 'kv/src/kv_gen.lua' 'kv/src/kv_gen.rs'
+fi
+cargo +nightly fmt --check || true
+bun fmt --staged --write
+command -v codegraph >/dev/null 2>&1 && codegraph sync || true
+git add -u || true

@@ -1,0 +1,14 @@
+name: bill
+scope: site
+depends:
+  - audit
+  - iam
+  - org
+  - fx
+writes:
+  - audit_log
+  - audit_action
+rust:
+  crate: base0_bill_raw
+  trait_mod: raw
+  generate: true

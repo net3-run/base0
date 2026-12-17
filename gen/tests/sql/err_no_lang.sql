@@ -1,0 +1,1 @@
+CREATE FUNCTION err_no_lang() RETURNS u64 AS $$ SELECT 1::u64; $$;

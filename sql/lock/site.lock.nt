@@ -1,0 +1,2440 @@
+# DON'T EDIT , GEN BY base0_gen
+format: 1
+scope: site
+version: 1
+layout_hash: 0082586d2fdc239e
+modules:
+  -
+    name: audit
+    ddl_hash: fda7e45c7cd7ea7c
+  -
+    name: fx
+    ddl_hash: 58a23022dd14172c
+  -
+    name: iam
+    ddl_hash: 9ea828eb883145e2
+  -
+    name: mig
+    ddl_hash: e79f3d6964cf4707
+  -
+    name: org
+    ddl_hash: b294ee5ca958ad46
+  -
+    name: bill
+    ddl_hash: dcb1172e2e6d217c
+  -
+    name: report
+    ddl_hash: 299dc47aff42f177
+tables:
+  -
+    name: audit_action
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 0
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('audit_action_id_seq')::u64
+      -
+        name: val
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: audit_log
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 65
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('audit_log_id_seq')::u64
+      -
+        name: uid
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+        default_sql: 0::u64
+      -
+        name: device_id
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+        default_sql: 0::u64
+      -
+        name: action_id
+        ty: u64
+        not_null: true
+        slot: fixed:17:8
+      -
+        name: op_id
+        ty: u64
+        not_null: true
+        slot: fixed:25:8
+        default_sql: 0::u64
+      -
+        name: site_id
+        ty: u64
+        not_null: true
+        slot: fixed:33:8
+        default_sql: 0::u64
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:41:8
+        default_sql: 0::u64
+      -
+        name: project_id
+        ty: u64
+        not_null: true
+        slot: fixed:49:8
+        default_sql: 0::u64
+      -
+        name: ts
+        ty: u64
+        not_null: true
+        slot: fixed:57:8
+        default_sql: FLOOR(EXTRACT(EPOCH FROM now()))::BIGINT
+      -
+        name: dispatch
+        ty: u8
+        not_null: true
+        slot: fixed:65:1
+        default_sql: 0::u8
+      -
+        name: ip
+        ty: INET
+        not_null: false
+        slot: var_opt:0
+      -
+        name: val
+        ty: BYTEA
+        not_null: true
+        slot: var:1
+        default_sql: ''::BYTEA
+  -
+    name: bill_channel
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 1
+    active_pk_zset: true
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_channel_id_seq')::u64
+      -
+        name: enabled
+        ty: u8
+        not_null: true
+        slot: fixed:1:1
+        default_sql: 0::u8
+      -
+        name: merchant_ref
+        ty: TEXT
+        not_null: true
+        slot: var:0
+      -
+        name: label
+        ty: TEXT
+        not_null: true
+        slot: var:1
+  -
+    name: bill_channel_currency
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 9
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_channel_currency_id_seq')::u64
+      -
+        name: channel_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: enabled
+        ty: u8
+        not_null: true
+        slot: fixed:9:1
+      -
+        name: paid_code
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: bill_entry
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 45
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_entry_id_seq')::u64
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: amount_minor
+        ty: u128
+        not_null: true
+        slot: fixed:9:16
+      -
+        name: ts_ms
+        ty: u64
+        not_null: true
+        slot: fixed:25:8
+      -
+        name: ref_id
+        ty: u64
+        not_null: true
+        slot: fixed:33:8
+        default_sql: 0::u64
+      -
+        name: period
+        ty: u32
+        not_null: true
+        slot: fixed:41:4
+      -
+        name: kind
+        ty: u8
+        not_null: true
+        slot: fixed:45:1
+      -
+        name: project_id
+        ty: u64
+        not_null: false
+        slot: var_opt:0
+      -
+        name: op_key
+        ty: TEXT
+        not_null: true
+        slot: var:1
+  -
+    name: bill_link
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 52
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_link_id_seq')::u64
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: method_id
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: uid
+        ty: u64
+        not_null: true
+        slot: fixed:17:8
+      -
+        name: member_id
+        ty: u64
+        not_null: true
+        slot: fixed:25:8
+      -
+        name: owner_uid
+        ty: u64
+        not_null: true
+        slot: fixed:33:8
+        default_sql: 0::u64
+      -
+        name: priority
+        ty: u32
+        not_null: true
+        slot: fixed:41:4
+        default_sql: 0::u32
+      -
+        name: currency
+        ty: TEXT
+        not_null: true
+        slot: var:0
+      -
+        name: cap_minor
+        ty: u64
+        not_null: true
+        slot: fixed:45:8
+  -
+    name: bill_loss
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 20
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_loss_id_seq')::u64
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: channel_id
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: loss_ppm
+        ty: u32
+        not_null: true
+        slot: fixed:17:4
+        default_sql: 0::u32
+      -
+        name: paid_code
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: bill_method
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 17
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_method_id_seq')::u64
+      -
+        name: uid
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: channel_id
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: active
+        ty: u8
+        not_null: true
+        slot: fixed:17:1
+        default_sql: 1::u8
+      -
+        name: vault_ref
+        ty: TEXT
+        not_null: true
+        slot: var:0
+      -
+        name: label
+        ty: TEXT
+        not_null: true
+        slot: var:1
+  -
+    name: bill_policy
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 118
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_policy_id_seq')::u64
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: cpu_million_ms_minor
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: gb_month_minor
+        ty: u64
+        not_null: true
+        slot: fixed:17:8
+      -
+        name: auto_max_minor
+        ty: u64
+        not_null: true
+        slot: fixed:25:8
+        default_sql: 0::u64
+      -
+        name: period
+        ty: u32
+        not_null: true
+        slot: fixed:33:4
+      -
+        name: free
+        ty: u8
+        not_null: true
+        slot: fixed:37:1
+      -
+        name: free_cpu_us
+        ty: u128
+        not_null: true
+        slot: fixed:38:16
+      -
+        name: free_byte
+        ty: u64
+        not_null: true
+        slot: fixed:54:8
+      -
+        name: limited
+        ty: u8
+        not_null: true
+        slot: fixed:62:1
+        default_sql: 0::u8
+      -
+        name: cap_minor
+        ty: u64
+        not_null: true
+        slot: fixed:63:8
+        default_sql: 0::u64
+      -
+        name: as_of_ms
+        ty: u64
+        not_null: true
+        slot: fixed:71:8
+        default_sql: 0::u64
+      -
+        name: binding_id
+        ty: u64
+        not_null: true
+        slot: fixed:79:8
+        default_sql: 0::u64
+      -
+        name: last_id
+        ty: u64
+        not_null: true
+        slot: fixed:87:8
+        default_sql: 0::u64
+      -
+        name: estimated_minor
+        ty: u128
+        not_null: true
+        slot: fixed:95:16
+        default_sql: 0::u128
+      -
+        name: currency_id
+        ty: u64
+        not_null: true
+        slot: fixed:111:8
+  -
+    name: bill_price
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 25
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_price_id_seq')::u64
+      -
+        name: policy_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: category
+        ty: u8
+        not_null: true
+        slot: fixed:9:1
+      -
+        name: product
+        ty: TEXT
+        not_null: true
+        slot: var:0
+      -
+        name: cpu_million_ms_minor
+        ty: u64
+        not_null: true
+        slot: fixed:10:8
+      -
+        name: gb_month_minor
+        ty: u64
+        not_null: true
+        slot: fixed:18:8
+  -
+    name: bill_project_ref
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 21
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_project_ref_id_seq')::u64
+      -
+        name: binding_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: period
+        ty: u32
+        not_null: true
+        slot: fixed:9:4
+      -
+        name: ref_set
+        ty: u8
+        not_null: true
+        slot: fixed:13:1
+      -
+        name: ref_id
+        ty: u64
+        not_null: true
+        slot: fixed:14:8
+  -
+    name: bill_receipt
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 92
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_receipt_id_seq')::u64
+      -
+        name: book_atom
+        ty: u128
+        not_null: true
+        slot: fixed:1:16
+      -
+        name: base_atom
+        ty: u128
+        not_null: true
+        slot: fixed:17:16
+      -
+        name: paid_minor
+        ty: u128
+        not_null: true
+        slot: fixed:33:16
+      -
+        name: loss_minor
+        ty: u128
+        not_null: true
+        slot: fixed:49:16
+      -
+        name: channel_id
+        ty: u64
+        not_null: true
+        slot: fixed:65:8
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:73:8
+      -
+        name: paid_ms
+        ty: u64
+        not_null: true
+        slot: fixed:81:8
+      -
+        name: loss_ppm
+        ty: u32
+        not_null: true
+        slot: fixed:89:4
+      -
+        name: book_code
+        ty: TEXT
+        not_null: true
+        slot: var:0
+      -
+        name: base_code
+        ty: TEXT
+        not_null: true
+        slot: var:1
+      -
+        name: paid_code
+        ty: TEXT
+        not_null: true
+        slot: var:2
+      -
+        name: quote_ref
+        ty: TEXT
+        not_null: true
+        slot: var:3
+      -
+        name: payment_ref
+        ty: TEXT
+        not_null: true
+        slot: var:4
+  -
+    name: bill_share
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 72
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_share_id_seq')::u64
+      -
+        name: usage_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: as_of_ms
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: pos
+        ty: u64
+        not_null: true
+        slot: fixed:17:8
+      -
+        name: user_id
+        ty: u64
+        not_null: true
+        slot: fixed:25:8
+      -
+        name: cpu_us
+        ty: u128
+        not_null: true
+        slot: fixed:33:16
+      -
+        name: live_byte
+        ty: u64
+        not_null: true
+        slot: fixed:49:8
+      -
+        name: byte_day
+        ty: u128
+        not_null: true
+        slot: fixed:57:16
+  -
+    name: bill_statement
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 92
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_statement_id_seq')::u64
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: period
+        ty: u32
+        not_null: true
+        slot: fixed:9:4
+      -
+        name: policy_id
+        ty: u64
+        not_null: true
+        slot: fixed:13:8
+      -
+        name: end_ms
+        ty: u64
+        not_null: true
+        slot: fixed:21:8
+      -
+        name: last_id
+        ty: u64
+        not_null: true
+        slot: fixed:29:8
+      -
+        name: cpu_us
+        ty: u128
+        not_null: true
+        slot: fixed:37:16
+      -
+        name: live_byte
+        ty: u64
+        not_null: true
+        slot: fixed:53:8
+      -
+        name: byte_day
+        ty: u128
+        not_null: true
+        slot: fixed:61:16
+      -
+        name: amount_minor
+        ty: u128
+        not_null: true
+        slot: fixed:77:16
+      -
+        name: source_ref
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: bill_usage
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 101
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('bill_usage_id_seq')::u64
+      -
+        name: cpu_us
+        ty: u128
+        not_null: true
+        slot: fixed:1:16
+      -
+        name: byte_day
+        ty: u128
+        not_null: true
+        slot: fixed:17:16
+      -
+        name: share_cnt
+        ty: u64
+        not_null: true
+        slot: fixed:33:8
+      -
+        name: project_id
+        ty: u64
+        not_null: true
+        slot: fixed:41:8
+      -
+        name: ref_set
+        ty: u8
+        not_null: true
+        slot: fixed:49:1
+      -
+        name: ref_id
+        ty: u64
+        not_null: true
+        slot: fixed:50:8
+      -
+        name: origin
+        ty: u64
+        not_null: true
+        slot: fixed:58:8
+      -
+        name: db_id
+        ty: u64
+        not_null: true
+        slot: fixed:66:8
+      -
+        name: as_of_ms
+        ty: u64
+        not_null: true
+        slot: fixed:74:8
+      -
+        name: live_byte
+        ty: u64
+        not_null: true
+        slot: fixed:82:8
+      -
+        name: period
+        ty: u32
+        not_null: true
+        slot: fixed:90:4
+      -
+        name: engine
+        ty: TEXT
+        not_null: true
+        slot: var:0
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:94:8
+      -
+        name: label
+        ty: TEXT
+        not_null: true
+        slot: var:1
+  -
+    name: fx_currency
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 2
+    active_pk_zset: true
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+      -
+        name: minor_digits
+        ty: u8
+        not_null: true
+        slot: fixed:1:1
+      -
+        name: enabled
+        ty: u8
+        not_null: true
+        slot: fixed:2:1
+        default_sql: 0::u8
+      -
+        name: code
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: fx_rate
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 48
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('fx_rate_id_seq')::u64
+      -
+        name: rate_e12
+        ty: u128
+        not_null: true
+        slot: fixed:1:16
+      -
+        name: base_id
+        ty: u64
+        not_null: true
+        slot: fixed:17:8
+      -
+        name: quote_id
+        ty: u64
+        not_null: true
+        slot: fixed:25:8
+      -
+        name: valid_ms
+        ty: u64
+        not_null: true
+        slot: fixed:33:8
+      -
+        name: expires_ms
+        ty: u64
+        not_null: true
+        slot: fixed:41:8
+      -
+        name: source_ref
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: iam_admin
+    pk_col: uid
+    pk_ty: u64
+    fixed_bytes: 17
+    cols:
+      -
+        name: uid
+        ty: u64
+        not_null: true
+        slot: pk
+      -
+        name: op_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+        default_sql: 0::u64
+      -
+        name: ts
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+        default_sql: FLOOR(EXTRACT(EPOCH FROM now()))::BIGINT
+      -
+        name: role
+        ty: u8
+        not_null: true
+        slot: fixed:17:1
+        default_sql: 1::u8
+  -
+    name: iam_agent
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 16
+    cols:
+      -
+        name: hash
+        ty: u128
+        not_null: true
+        slot: fixed:1:16
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('iam_agent_id_seq')::u64
+      -
+        name: val
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: iam_device
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 8
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('iam_device_id_seq')::u64
+      -
+        name: agent_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: token
+        ty: BYTEA
+        not_null: true
+        slot: var:0
+  -
+    name: iam_host
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 0
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('iam_host_id_seq')::u64
+      -
+        name: val
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: iam_mail
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 8
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('iam_mail_id_seq')::u64
+      -
+        name: host_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: prefix
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: iam_signed
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 24
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('iam_signed_id_seq')::u64
+      -
+        name: device_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: uid
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: ts
+        ty: u64
+        not_null: true
+        slot: fixed:17:8
+        default_sql: FLOOR(EXTRACT(EPOCH FROM now()))::BIGINT
+  -
+    name: iam_uid
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 0
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('iam_uid_id_seq')::u64
+      -
+        name: name
+        ty: TEXT
+        not_null: true
+        slot: var:0
+        default_sql: ''
+  -
+    name: iam_user_mail
+    pk_col: mail_id
+    pk_ty: u64
+    fixed_bytes: 16
+    cols:
+      -
+        name: mail_id
+        ty: u64
+        not_null: true
+        slot: pk
+      -
+        name: uid
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: ts
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+        default_sql: FLOOR(EXTRACT(EPOCH FROM now()))::BIGINT
+  -
+    name: mig
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 13
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('mig_id_seq')::u64
+      -
+        name: ts
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+        default_sql: FLOOR(EXTRACT(EPOCH FROM now()))::BIGINT
+      -
+        name: ver
+        ty: u32
+        not_null: true
+        slot: fixed:9:4
+      -
+        name: scope
+        ty: u8
+        not_null: true
+        slot: fixed:13:1
+        default_sql: 0::u8
+  -
+    name: org
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 16
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('org_id_seq')::u64
+      -
+        name: owner_uid
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: creator_uid
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: app
+        ty: TEXT
+        not_null: true
+        slot: var:0
+      -
+        name: customer
+        ty: TEXT
+        not_null: true
+        slot: var:1
+      -
+        name: name
+        ty: TEXT
+        not_null: true
+        slot: var:2
+  -
+    name: org_db_request
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 41
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('org_db_request_id_seq')::u64
+      -
+        name: project_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: request_id
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: member_id
+        ty: u64
+        not_null: true
+        slot: fixed:17:8
+      -
+        name: origin
+        ty: u64
+        not_null: true
+        slot: fixed:25:8
+      -
+        name: ref_set
+        ty: u8
+        not_null: true
+        slot: fixed:33:1
+      -
+        name: ref_id
+        ty: u64
+        not_null: true
+        slot: fixed:34:8
+      -
+        name: engine
+        ty: TEXT
+        not_null: true
+        slot: var:0
+      -
+        name: name
+        ty: TEXT
+        not_null: true
+        slot: var:1
+  -
+    name: org_member
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 17
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('org_member_id_seq')::u64
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: uid
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: role
+        ty: u8
+        not_null: true
+        slot: fixed:17:1
+  -
+    name: org_project
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 16
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('org_project_id_seq')::u64
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: creator_uid
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: cap_minor
+        ty: u64
+        not_null: false
+        slot: var_opt:0
+      -
+        name: name
+        ty: TEXT
+        not_null: true
+        slot: var:1
+        default_sql: ''
+  -
+    name: org_project_db
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 45
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('org_project_db_id_seq')::u64
+      -
+        name: project_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: first_period
+        ty: u32
+        not_null: true
+        slot: fixed:17:4
+      -
+        name: origin
+        ty: u64
+        not_null: true
+        slot: fixed:21:8
+      -
+        name: db_id
+        ty: u64
+        not_null: true
+        slot: fixed:29:8
+      -
+        name: ticket_id
+        ty: u64
+        not_null: false
+        slot: var_opt:0
+      -
+        name: ref_set
+        ty: u8
+        not_null: true
+        slot: fixed:37:1
+      -
+        name: ref_id
+        ty: u64
+        not_null: true
+        slot: fixed:38:8
+      -
+        name: engine
+        ty: TEXT
+        not_null: true
+        slot: var:1
+  -
+    name: org_project_member
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 17
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('org_project_member_id_seq')::u64
+      -
+        name: project_id
+        ty: u64
+        not_null: true
+        slot: fixed:1:8
+      -
+        name: member_id
+        ty: u64
+        not_null: true
+        slot: fixed:9:8
+      -
+        name: role
+        ty: u8
+        not_null: true
+        slot: fixed:17:1
+  -
+    name: report_month
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 76
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('report_month_id_seq')::u64
+      -
+        name: period
+        ty: u32
+        not_null: true
+        slot: fixed:1:4
+      -
+        name: statement_id
+        ty: u64
+        not_null: true
+        slot: fixed:5:8
+      -
+        name: end_ms
+        ty: u64
+        not_null: true
+        slot: fixed:13:8
+      -
+        name: cpu_us
+        ty: u128
+        not_null: true
+        slot: fixed:21:16
+      -
+        name: live_byte
+        ty: u64
+        not_null: true
+        slot: fixed:37:8
+      -
+        name: byte_day
+        ty: u128
+        not_null: true
+        slot: fixed:45:16
+      -
+        name: amount_minor
+        ty: u128
+        not_null: true
+        slot: fixed:61:16
+      -
+        name: currency
+        ty: TEXT
+        not_null: true
+        slot: var:0
+  -
+    name: report_owner
+    pk_col: id
+    pk_ty: u64
+    fixed_bytes: 17
+    cols:
+      -
+        name: id
+        ty: u64
+        not_null: true
+        slot: pk
+        default_sql: nextval('report_owner_id_seq')::u64
+      -
+        name: slot
+        ty: u8
+        not_null: true
+        slot: fixed:1:1
+      -
+        name: site_id
+        ty: u64
+        not_null: true
+        slot: fixed:2:8
+      -
+        name: org_id
+        ty: u64
+        not_null: true
+        slot: fixed:10:8
+indexes:
+  -
+    name: audit_action_val_uidx
+    table: audit_action
+    unique: true
+    key_cols:
+      -
+        name: val
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - id
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: audit_log_action_ts_idx
+    table: audit_log
+    unique: false
+    key_cols:
+      -
+        name: action_id
+        asc: true
+        nulls_first: false
+      -
+        name: ts
+        asc: false
+        nulls_first: true
+      -
+        name: id
+        asc: false
+        nulls_first: true
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: audit_log_device_ts_idx
+    table: audit_log
+    unique: false
+    key_cols:
+      -
+        name: device_id
+        asc: true
+        nulls_first: false
+      -
+        name: ts
+        asc: false
+        nulls_first: true
+      -
+        name: id
+        asc: false
+        nulls_first: true
+    partial: device_id > 0
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: audit_log_ip_ts_idx
+    table: audit_log
+    unique: false
+    key_cols:
+      -
+        name: ip
+        asc: true
+        nulls_first: false
+      -
+        name: ts
+        asc: false
+        nulls_first: true
+      -
+        name: id
+        asc: false
+        nulls_first: true
+    partial: ip IS NOT NULL
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: audit_log_op_ts_idx
+    table: audit_log
+    unique: false
+    key_cols:
+      -
+        name: op_id
+        asc: true
+        nulls_first: false
+      -
+        name: ts
+        asc: false
+        nulls_first: true
+      -
+        name: id
+        asc: false
+        nulls_first: true
+    partial: op_id > 0
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: audit_log_ts_idx
+    table: audit_log
+    unique: false
+    key_cols:
+      -
+        name: ts
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: audit_log_uid_ts_idx
+    table: audit_log
+    unique: false
+    key_cols:
+      -
+        name: uid
+        asc: true
+        nulls_first: false
+      -
+        name: ts
+        asc: false
+        nulls_first: true
+      -
+        name: id
+        asc: false
+        nulls_first: true
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: bill_channel_ref
+    table: bill_channel
+    unique: true
+    key_cols:
+      -
+        name: merchant_ref
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: bill_channel_currency_channel
+    table: bill_channel_currency
+    unique: false
+    key_cols:
+      -
+        name: channel_id
+        asc: true
+        nulls_first: false
+      -
+        name: enabled
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: bill_channel_currency_pair
+    table: bill_channel_currency
+    unique: true
+    key_cols:
+      -
+        name: channel_id
+        asc: true
+        nulls_first: false
+      -
+        name: paid_code
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - enabled
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: bill_entry_month
+    table: bill_entry
+    unique: false
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: period
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: false
+  -
+    name: bill_entry_op
+    table: bill_entry
+    unique: true
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: op_key
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: false
+    active_z: false
+  -
+    name: bill_entry_project
+    table: bill_entry
+    unique: false
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: period
+        asc: true
+        nulls_first: false
+      -
+        name: project_id
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: false
+  -
+    name: bill_link_method
+    table: bill_link
+    unique: false
+    key_cols:
+      -
+        name: method_id
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: bill_link_order
+    table: bill_link
+    unique: false
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: priority
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: bill_link_pair
+    table: bill_link
+    unique: true
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: method_id
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: bill_loss_pair
+    table: bill_loss
+    unique: true
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: channel_id
+        asc: true
+        nulls_first: false
+      -
+        name: paid_code
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - loss_ppm
+    u_include_cols:
+      - loss_ppm
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: bill_method_ref
+    table: bill_method
+    unique: true
+    key_cols:
+      -
+        name: channel_id
+        asc: true
+        nulls_first: false
+      -
+        name: vault_ref
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: bill_method_user
+    table: bill_method
+    unique: false
+    key_cols:
+      -
+        name: uid
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: bill_policy_month
+    table: bill_policy
+    unique: true
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: period
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: bill_price_product
+    table: bill_price
+    unique: true
+    key_cols:
+      -
+        name: policy_id
+        asc: true
+        nulls_first: false
+      -
+        name: category
+        asc: true
+        nulls_first: false
+      -
+        name: product
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: bill_project_ref_month
+    table: bill_project_ref
+    unique: true
+    key_cols:
+      -
+        name: binding_id
+        asc: true
+        nulls_first: false
+      -
+        name: period
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: true
+  -
+    name: bill_receipt_org
+    table: bill_receipt
+    unique: false
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: false
+        nulls_first: true
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: bill_receipt_payment
+    table: bill_receipt
+    unique: true
+    key_cols:
+      -
+        name: payment_ref
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: bill_share_page
+    table: bill_share
+    unique: false
+    key_cols:
+      -
+        name: usage_id
+        asc: true
+        nulls_first: false
+      -
+        name: as_of_ms
+        asc: true
+        nulls_first: false
+      -
+        name: pos
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: false
+    active_z: true
+  -
+    name: bill_share_pos
+    table: bill_share
+    unique: true
+    key_cols:
+      -
+        name: usage_id
+        asc: true
+        nulls_first: false
+      -
+        name: pos
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: bill_statement_month
+    table: bill_statement
+    unique: true
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: period
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: true
+  -
+    name: bill_usage_org
+    table: bill_usage
+    unique: false
+    key_cols:
+      -
+        name: period
+        asc: true
+        nulls_first: false
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: bill_usage_project
+    table: bill_usage
+    unique: false
+    key_cols:
+      -
+        name: period
+        asc: true
+        nulls_first: false
+      -
+        name: project_id
+        asc: true
+        nulls_first: false
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: bill_usage_resource
+    table: bill_usage
+    unique: true
+    key_cols:
+      -
+        name: period
+        asc: true
+        nulls_first: false
+      -
+        name: origin
+        asc: true
+        nulls_first: false
+      -
+        name: engine
+        asc: true
+        nulls_first: false
+      -
+        name: db_id
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: fx_currency_code
+    table: fx_currency
+    unique: true
+    key_cols:
+      -
+        name: code
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: fx_pair_time
+    table: fx_rate
+    unique: true
+    key_cols:
+      -
+        name: base_id
+        asc: true
+        nulls_first: false
+      -
+        name: quote_id
+        asc: true
+        nulls_first: false
+      -
+        name: valid_ms
+        asc: false
+        nulls_first: true
+    append_pk: true
+    active_u: true
+    active_z: true
+  -
+    name: iam_admin_role_uid_idx
+    table: iam_admin
+    unique: false
+    key_cols:
+      -
+        name: role
+        asc: false
+        nulls_first: true
+      -
+        name: uid
+        asc: true
+        nulls_first: false
+    include_cols:
+      - op_id
+      - ts
+    pg_include_cols:
+      - op_id
+      - ts
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: iam_agent_hash_uidx
+    table: iam_agent
+    unique: true
+    key_cols:
+      -
+        name: hash
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - id
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: iam_device_token_uidx
+    table: iam_device
+    unique: true
+    key_cols:
+      -
+        name: token
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - id
+      - agent_id
+    u_include_cols:
+      - agent_id
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: iam_host_val_uidx
+    table: iam_host
+    unique: true
+    key_cols:
+      -
+        name: val
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - id
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: iam_mail_host_prefix_uidx
+    table: iam_mail
+    unique: true
+    key_cols:
+      -
+        name: host_id
+        asc: true
+        nulls_first: false
+      -
+        name: prefix
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - id
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: iam_signed_active_device_idx
+    table: iam_signed
+    unique: false
+    key_cols:
+      -
+        name: device_id
+        asc: true
+        nulls_first: false
+      -
+        name: ts
+        asc: false
+        nulls_first: true
+      -
+        name: id
+        asc: false
+        nulls_first: true
+    include_cols:
+      - uid
+    pg_include_cols:
+      - uid
+    partial: ts > 0
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: iam_signed_active_uid_idx
+    table: iam_signed
+    unique: false
+    key_cols:
+      -
+        name: uid
+        asc: true
+        nulls_first: false
+      -
+        name: ts
+        asc: false
+        nulls_first: true
+      -
+        name: id
+        asc: false
+        nulls_first: true
+    include_cols:
+      - device_id
+    pg_include_cols:
+      - device_id
+    partial: ts > 0
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: iam_signed_device_uid_uidx
+    table: iam_signed
+    unique: true
+    key_cols:
+      -
+        name: device_id
+        asc: true
+        nulls_first: false
+      -
+        name: uid
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: iam_signed_history_device_idx
+    table: iam_signed
+    unique: false
+    key_cols:
+      -
+        name: device_id
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: false
+        nulls_first: true
+    include_cols:
+      - uid
+    pg_include_cols:
+      - uid
+    partial: ts = 0
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: iam_user_mail_uid_ts_idx
+    table: iam_user_mail
+    unique: false
+    key_cols:
+      -
+        name: uid
+        asc: true
+        nulls_first: false
+      -
+        name: ts
+        asc: false
+        nulls_first: true
+      -
+        name: mail_id
+        asc: false
+        nulls_first: true
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: mig_scope_ver_uidx
+    table: mig
+    unique: true
+    key_cols:
+      -
+        name: scope
+        asc: true
+        nulls_first: false
+      -
+        name: ver
+        asc: false
+        nulls_first: true
+    append_pk: true
+    active_u: true
+    active_z: true
+  -
+    name: org_customer
+    table: org
+    unique: true
+    key_cols:
+      -
+        name: app
+        asc: true
+        nulls_first: false
+      -
+        name: customer
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: org_owner
+    table: org
+    unique: false
+    key_cols:
+      -
+        name: owner_uid
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: org_db_request_key
+    table: org_db_request
+    unique: true
+    key_cols:
+      -
+        name: project_id
+        asc: true
+        nulls_first: false
+      -
+        name: request_id
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: true
+  -
+    name: org_db_request_name
+    table: org_db_request
+    unique: true
+    key_cols:
+      -
+        name: project_id
+        asc: true
+        nulls_first: false
+      -
+        name: engine
+        asc: true
+        nulls_first: false
+      -
+        name: name
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: org_member_key
+    table: org_member
+    unique: true
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: uid
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - id
+      - role
+    u_include_cols:
+      - role
+    append_pk: true
+    active_u: true
+    active_z: true
+  -
+    name: org_member_uid
+    table: org_member
+    unique: false
+    key_cols:
+      -
+        name: uid
+        asc: true
+        nulls_first: false
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: false
+    active_z: true
+  -
+    name: org_project_name
+    table: org_project
+    unique: true
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: name
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - id
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: org_project_org
+    table: org_project
+    unique: false
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: org_project_db_payer
+    table: org_project_db
+    unique: false
+    key_cols:
+      -
+        name: org_id
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: org_project_db_project
+    table: org_project_db
+    unique: false
+    key_cols:
+      -
+        name: project_id
+        asc: true
+        nulls_first: false
+      -
+        name: id
+        asc: true
+        nulls_first: false
+    append_pk: false
+    active_u: false
+    active_z: true
+  -
+    name: org_project_db_resource
+    table: org_project_db
+    unique: true
+    key_cols:
+      -
+        name: origin
+        asc: true
+        nulls_first: false
+      -
+        name: engine
+        asc: true
+        nulls_first: false
+      -
+        name: db_id
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - project_id
+    u_include_cols:
+      - project_id
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: org_project_db_ticket
+    table: org_project_db
+    unique: true
+    key_cols:
+      -
+        name: ticket_id
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - db_id
+    u_include_cols:
+      - db_id
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: org_project_member_by_member
+    table: org_project_member
+    unique: false
+    key_cols:
+      -
+        name: member_id
+        asc: true
+        nulls_first: false
+      -
+        name: project_id
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: false
+    active_z: true
+  -
+    name: org_project_member_key
+    table: org_project_member
+    unique: true
+    key_cols:
+      -
+        name: project_id
+        asc: true
+        nulls_first: false
+      -
+        name: member_id
+        asc: true
+        nulls_first: false
+    pg_include_cols:
+      - role
+    u_include_cols:
+      - role
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: report_month_period
+    table: report_month
+    unique: true
+    key_cols:
+      -
+        name: period
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false
+  -
+    name: report_owner_slot
+    table: report_owner
+    unique: true
+    key_cols:
+      -
+        name: slot
+        asc: true
+        nulls_first: false
+    append_pk: true
+    active_u: true
+    active_z: false

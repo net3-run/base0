@@ -1,0 +1,13 @@
+name: iam
+scope: site
+permanent:
+  - iam_uid
+depends:
+  - audit
+writes:
+  - audit_log
+  - audit_action
+rust:
+  crate: base0_iam_raw
+  trait_mod: raw
+  generate: true

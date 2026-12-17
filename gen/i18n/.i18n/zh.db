@@ -1,0 +1,112 @@
+$sL38p7Z_giN4ov_1NmL28Q
+E2hWX6VH5V0g9eXHeSdCzQ # base0_gen
+cLWyUg6m_2N0qMYoxG7eAA 统一的 PostgreSQL / Valkey SQL 与 KV 代码生成器：一次词法与 AST 解析 `sql/`，同步产出 PG SQL 常量模块 [sql/src/lib.rs](https://atomgit.com/net3/base0/blob/main/sql/src/lib.rs) 与 AOT 编译的 Valkey / Kvrocks 独立 Lua Function 库及 `hivk` Rust 绑定（[site_db_kv/src/kv_gen.lua](https://atomgit.com/net3/base0/blob/main/site_db_kv/src/kv_gen.lua) / [site_db_kv/src/kv_gen.rs](https://atomgit.com/net3/base0/blob/main/site_db_kv/src/kv_gen.rs) 与 [base0_kv/src/kv_gen.lua](https://atomgit.com/net3/base0/blob/main/base0_kv/src/kv_gen.lua) / [base0_kv/src/kv_gen.rs](https://atomgit.com/net3/base0/blob/main/base0_kv/src/kv_gen.rs)）。
+BXoO_HU2cZBOVow1rNM8zA # 使用与接口
+FaNYEpt0gltjOroiK-ElKw 完整演示见 [examples/basic.rs](https://atomgit.com/net3/base0/blob/main/base0_gen/examples/basic.rs)。
+tcViWnnpe7GAcwOmm6dJ8g ```rust
+b3UE7b03fOPXMyFq_rg19A use std::path::Path;
+1byhYvN_gjhZCXkG6_Iiqw use base0_gen::{Opt, Result, compile_kv_dir};
+id1Oj1WOuisui9rFDYoObA fn main() -> Result<()> {
+lV6xP1rC_gDv5QJ3bx3ieg let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+nEUW8xhy2c8KqJTaXmioJw let ddl_dir = root.join("../sql/ddl/site");
+d9ySxTJoeI5AzEPBFbJNtQ let fn_dir = root.join("../sql/fn/site");
+AxDVVTSvLD4qVONKZYPqbQ // 从独立 DDL 与单函数 .sql 文件目录编译生成 Lua 函数库与 hivk Rust 绑定
+wfeKpj-lAIZLPch7TJNyfg let out = compile_kv_dir(&[&ddl_dir], &[&fn_dir], &Opt::new("site_db", 1))?;
+w6GTIAScVXgOIf5wn_ui1Q println!(
+qAKAGwSMyI1bpEpWffJETA "compiled {} tables and {} functions -> lua {} bytes, rust {} bytes",
+psioE3iuqXyWIYzkqHb5EQ out.table_cnt,
+28h8_qA60TpoFwDm3TMd3Q out.fn_cnt,
+3MoTEWK5yuK3jwrnt4ywfw out.lua.len(),
+5WtPQhZsg5CQVCvMqt-HyA out.rust.len()
+qNXph8y6q8soncO9DSRX6w // 打印生成的 Lua Function 库与 Rust 绑定头部片段
+w6GTIAScVXgOIf5wn_ui1Q println!(
+Fb-grWmFkZuqiwiUBVB-Sg "--- lua head ---\n{}",
+GapNNi4nxhDqMrZULksBSg out.lua.lines().take(20).collect::<Vec<_>>().join("\n")
+w6GTIAScVXgOIf5wn_ui1Q println!(
+qTSTLGKN9bQTaIPydtJJag "--- rust head ---\n{}",
+NvWgIxacscmAHGcXP1pzvQ out.rust.lines().take(20).collect::<Vec<_>>().join("\n")
+IiaUsE3iirBwE11e74ZaEA Ok(())
+j9puHgaNvpb1sY_XsgqlVw ```
+a39OIZU7KBbH_mgEkmSHdQ # 命令行工具
+r9zUh39Bzhb8KAimLo5bqw 默认无参运行直接完成双端代码生成：
+84MNbPqybBXcVFq6tDEmOA ```bash
+PNuB8B--hA5AZ5OznOOYSA # 默认：一次解析并更新 sql/src/lib.rs 与 site_db_kv/src/kv_gen.{lua,rs}、base0_kv/src/kv_gen.{lua,rs}（未变更不写盘）
+CszXAG12iXQKmLczHgVIuA cargo run -q -p base0_gen
+gXAdlihvoU53j2c9i_vG9w # 仅生成 PG SQL 常量
+mrn9IWv-jZdVXTAqak3HHw cargo run -q -p base0_gen -- pg [--root .]
+N48BvRLzCVN1wv1JDthxGA # 独立编译指定 DDL 与函数目录（同时指定 --lua 与 --rs 时，--rs 自动通过 include_str! 引用 --lua）
+Zj-7iYTHeq4Pj7K-uuGYrg cargo run -q -p base0_gen -- kv \
+e05HmoxHV1DHvsGj-EiU2A --ddl sql/ddl/site \
+FRpcZ-p2IWddWxIlrkNJPg --fn sql/fn/site \
+02t7ENueWLnhXQWCKtmqJA --lib site_db \
+LKgFPsqjiHcvKasQRIw5nQ --ver 1 \
+E5ktIMic1dHrVXfuziiHAA --lua target/tmp/site_db.lua \
+vxzoSWN_nRsJ-61YLDWIkQ --rs target/tmp/kv_gen.rs
+j9puHgaNvpb1sY_XsgqlVw ```
+M9w08txITHWM2iBPcjpKHw # 编程接口
+ywPaGRWHtyyeGv6j5fFu8w `gen_all(root) -> Result<GenReport>`：单次扫描并解析 `sql/ddl/{site,site0}` 与 `sql/fn/{site,site0}`，校验 `<domain>/<op>.sql` 与函数名一致，生成 `sql/src/lib.rs` 及 `site_db_kv/src/kv_gen.{lua,rs}`、`base0_kv/src/kv_gen.{lua,rs}`（Rust 侧通过 `include_str!("kv_gen.lua")` 引入）。
+0sSZAQAJ3zBspsswFVvVfg `gen_pg(root) -> Result<bool>`：仅生成 `sql/src/lib.rs`。
+iJfeQaDY27yzewOCG7GkdQ `Opt::new(lib, ver).with_lua_include(path)`：令生成的 Rust 绑定通过 `include_str!(path)` 引用外部 `.lua` 文件；未设置时内联为原始字符串字面量。
+5HU43s2f6sc_yV4HkUfMFw `compile_kv_dir(ddl_dir_li, fn_dir_li, &Opt::new(lib, ver)) -> Result<Out>`：扫描目录并编译产出 Lua 与 `hivk::{Func, FuncLib}` 绑定。
+wHFYr2HaPr8z6thJdPN1zg `compile_kv_str(ddl_src, fn_src, &Opt::new(lib, ver)) -> Result<Out>`：从内存 SQL 字符串编译。
+1M1r4SVQgBje0T6qA__I9A # 编译与校验规则
+cpG1qMztZjycHCXhU8sp3Q 纯字节状态机词法与递归下降解析器精确追踪 `(file, line, col)`，零正则表达式。
+v6HlR4g5lYb9e-gpIwd4ww 严格校验每条查询是否命中主键、唯一索引或组合/部分索引前导列（含部分索引 `WHERE` 谓词蕴含检查）；无索引全表扫描与不匹配的部分索引谓词在编译期直接报错拒绝。
+da_VXlY2Xd5EobteGpcdPA `u64` / `u128` 统一采用大端定长二进制编码与 `score = 0` ZSet 字典序索引（`DESC` 列按位取反），避免 53 位浮点精度丢失。
+BzSyIXtQWNJlL5ZOM9o6zw 只读函数自动生成 `Func::ro(...)`（`FCALL_RO` + `'no-writes'`），写入函数生成 `Func::rw(...)`。
+@README.md/en/sL38p7Z_giN4ov_1NmL28Q
+E2hWX6VH5V0g9eXHeSdCzQ # base0_gen
+cLWyUg6m_2N0qMYoxG7eAA Unified PostgreSQL / Valkey SQL & KV code generator: a single lexical and AST parse of `sql/` simultaneously produces the PG SQL constants module [sql/src/lib.rs](https://atomgit.com/net3/base0/blob/main/sql/src/lib.rs) and the AOT-compiled standalone Valkey / Kvrocks Lua Function library with `hivk` Rust bindings ([site_db_kv/src/kv_gen.lua](https://atomgit.com/net3/base0/blob/main/site_db_kv/src/kv_gen.lua) / [site_db_kv/src/kv_gen.rs](https://atomgit.com/net3/base0/blob/main/site_db_kv/src/kv_gen.rs) and [base0_kv/src/kv_gen.lua](https://atomgit.com/net3/base0/blob/main/base0_kv/src/kv_gen.lua) / [base0_kv/src/kv_gen.rs](https://atomgit.com/net3/base0/blob/main/base0_kv/src/kv_gen.rs)).
+BXoO_HU2cZBOVow1rNM8zA # Usage & API
+FaNYEpt0gltjOroiK-ElKw See [examples/basic.rs](https://atomgit.com/net3/base0/blob/main/base0_gen/examples/basic.rs) for a full walkthrough.
+tcViWnnpe7GAcwOmm6dJ8g ```rust
+b3UE7b03fOPXMyFq_rg19A use std::path::Path;
+1byhYvN_gjhZCXkG6_Iiqw use base0_gen::{Opt, Result, compile_kv_dir};
+id1Oj1WOuisui9rFDYoObA fn main() -> Result<()> {
+lV6xP1rC_gDv5QJ3bx3ieg let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+nEUW8xhy2c8KqJTaXmioJw let ddl_dir = root.join("../sql/ddl/site");
+d9ySxTJoeI5AzEPBFbJNtQ let fn_dir = root.join("../sql/fn/site");
+AxDVVTSvLD4qVONKZYPqbQ // Compile from standalone DDL and single-function .sql file directories to generate the Lua function library and hivk Rust bindings
+wfeKpj-lAIZLPch7TJNyfg let out = compile_kv_dir(&[&ddl_dir], &[&fn_dir], &Opt::new("site_db", 1))?;
+w6GTIAScVXgOIf5wn_ui1Q println!(
+qAKAGwSMyI1bpEpWffJETA "compiled {} tables and {} functions -> lua {} bytes, rust {} bytes",
+psioE3iuqXyWIYzkqHb5EQ out.table_cnt,
+28h8_qA60TpoFwDm3TMd3Q out.fn_cnt,
+3MoTEWK5yuK3jwrnt4ywfw out.lua.len(),
+5WtPQhZsg5CQVCvMqt-HyA out.rust.len()
+qNXph8y6q8soncO9DSRX6w // Print the header snippets of the generated Lua Function library and Rust bindings
+w6GTIAScVXgOIf5wn_ui1Q println!(
+Fb-grWmFkZuqiwiUBVB-Sg "--- lua head ---\n{}",
+GapNNi4nxhDqMrZULksBSg out.lua.lines().take(20).collect::<Vec<_>>().join("\n")
+w6GTIAScVXgOIf5wn_ui1Q println!(
+qTSTLGKN9bQTaIPydtJJag "--- rust head ---\n{}",
+NvWgIxacscmAHGcXP1pzvQ out.rust.lines().take(20).collect::<Vec<_>>().join("\n")
+IiaUsE3iirBwE11e74ZaEA Ok(())
+j9puHgaNvpb1sY_XsgqlVw ```
+a39OIZU7KBbH_mgEkmSHdQ # CLI
+r9zUh39Bzhb8KAimLo5bqw Running with no arguments performs dual-end code generation out of the box:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PNuB8B--hA5AZ5OznOOYSA # Default: parse once and update sql/src/lib.rs, site_db_kv/src/kv_gen.{lua,rs}, and base0_kv/src/kv_gen.{lua,rs} (no write if unchanged)
+CszXAG12iXQKmLczHgVIuA cargo run -q -p base0_gen
+gXAdlihvoU53j2c9i_vG9w # Generate PG SQL constants only
+mrn9IWv-jZdVXTAqak3HHw cargo run -q -p base0_gen -- pg [--root .]
+N48BvRLzCVN1wv1JDthxGA # Compile a specific DDL and function directory in isolation (when both --lua and --rs are specified, --rs automatically references --lua via include_str!)
+Zj-7iYTHeq4Pj7K-uuGYrg cargo run -q -p base0_gen -- kv \
+e05HmoxHV1DHvsGj-EiU2A --ddl sql/ddl/site \
+FRpcZ-p2IWddWxIlrkNJPg --fn sql/fn/site \
+02t7ENueWLnhXQWCKtmqJA --lib site_db \
+LKgFPsqjiHcvKasQRIw5nQ --ver 1 \
+E5ktIMic1dHrVXfuziiHAA --lua target/tmp/site_db.lua \
+vxzoSWN_nRsJ-61YLDWIkQ --rs target/tmp/kv_gen.rs
+j9puHgaNvpb1sY_XsgqlVw ```
+M9w08txITHWM2iBPcjpKHw # Programmatic API
+ywPaGRWHtyyeGv6j5fFu8w `gen_all(root) -> Result<GenReport>`: performs a single scan and parse of `sql/ddl/{site,site0}` and `sql/fn/{site,site0}`, validates that `<domain>/<op>.sql` matches the function name, and generates `sql/src/lib.rs` along with `site_db_kv/src/kv_gen.{lua,rs}` and `base0_kv/src/kv_gen.{lua,rs}` (the Rust side pulls in the Lua file via `include_str!("kv_gen.lua")`).
+0sSZAQAJ3zBspsswFVvVfg `gen_pg(root) -> Result<bool>`: generates `sql/src/lib.rs` only.
+iJfeQaDY27yzewOCG7GkdQ `Opt::new(lib, ver).with_lua_include(path)`: makes the generated Rust bindings reference an external `.lua` file via `include_str!(path)`; when unset, the Lua code is inlined as a raw string literal.
+5HU43s2f6sc_yV4HkUfMFw `compile_kv_dir(ddl_dir_li, fn_dir_li, &Opt::new(lib, ver)) -> Result<Out>`: scans the directories, compiles, and produces Lua code along with `hivk::{Func, FuncLib}` bindings.
+wHFYr2HaPr8z6thJdPN1zg `compile_kv_str(ddl_src, fn_src, &Opt::new(lib, ver)) -> Result<Out>`: compiles from in-memory SQL strings.
+1M1r4SVQgBje0T6qA__I9A # Compilation & Validation Rules
+cpG1qMztZjycHCXhU8sp3Q A pure byte-level state-machine lexer and recursive-descent parser precisely track `(file, line, col)`, with zero regular expressions.
+v6HlR4g5lYb9e-gpIwd4ww Every query is strictly validated against primary keys, unique indexes, or the leading columns of composite/partial indexes (including partial-index `WHERE`-predicate subsumption checks); unindexed full-table scans and non-matching partial-index predicates are rejected with a compile-time error.
+da_VXlY2Xd5EobteGpcdPA `u64` / `u128` uniformly use big-endian fixed-length binary encoding with a `score = 0` ZSet lexicographic index (`DESC` columns are bit-inverted), avoiding 53-bit floating-point precision loss.
+BzSyIXtQWNJlL5ZOM9o6zw Read-only functions automatically generate `Func::ro(...)` (`FCALL_RO` + `'no-writes'`); write functions generate `Func::rw(...)`.

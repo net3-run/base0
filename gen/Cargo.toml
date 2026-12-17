@@ -1,0 +1,39 @@
+[package]
+name = "base0_gen"
+homepage = "https://atomgit.com/net3/base0/blob/main/gen/README.md"
+description = "Unified PostgreSQL SQL constants and Valkey Redis Function Lua/Rust code generator"
+keywords = ["postgres", "sql", "valkey", "kvrocks", "compiler"]
+categories = ["database", "compilers"]
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = []
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+rustc-args = ["-C", "target-feature=+aes"]
+
+[dependencies]
+clap_args = { version = "0.1.9", features = ["macro"] }
+ihash = "0.2.5"
+itoa = "1.0.19"
+serde = { version = "1", features = ["derive"] }
+serde_nt = "0.2.3"
+thiserror = "2"
+
+[dev-dependencies]
+aok = "0.1"
+ctor = "1"
+hio = { version = "0.2.0", features = ["macro"] }
+hipg = { version = "0.3.1", features = ["pgext"] }
+hivk = { version = "0.2.1", default-features = false, features = [
+  "standalone",
+  "script",
+  "bin"
+] }
+log = "0.4"
+log_init = "0.1"

@@ -1,0 +1,6 @@
+CREATE FUNCTION m_noop()
+RETURNS void
+LANGUAGE sql
+AS $$
+  SELECT 1::u64;
+$$;
